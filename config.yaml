@@ -1,0 +1,53 @@
+datasets:
+  pubmedqa:
+    name: "qiaojin/PubMedQA"
+    split: "pqa_labeled"
+    sample_size: 500
+  medqa:
+    name: "GBaker/MedQA-USMLE-4-options"
+    split: "test"
+    sample_size: 500
+  medmcqa:
+    name: "medmcqa"
+    split: "validation"
+    sample_size: 500
+
+models:
+  - id: "meta-llama/Meta-Llama-3-8B-Instruct"
+    name: "llama3-8b"
+    backend: "hf"
+  - id: "Qwen/Qwen2.5-7B-Instruct"
+    name: "qwen2.5-7b"
+    backend: "hf"
+  - id: "mistralai/Mistral-7B-Instruct-v0.3"
+    name: "mistral-7b"
+    backend: "hf"
+  - id: "google/gemma-2-9b-it"
+    name: "gemma2-9b"
+    backend: "hf"
+
+inference:
+  max_new_tokens: 512
+  temperature: 0.0
+  batch_size: 8
+  device: "cuda"
+
+evaluation:
+  nli_model: "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
+  llm_judge_model: "meta-llama/Meta-Llama-3-8B-Instruct"
+  faithfulness_threshold: 0.5
+
+annotation:
+  sample_size: 100
+  port: 7860
+
+analysis:
+  bootstrap_iterations: 1000
+  confidence_level: 0.95
+  random_seed: 42
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  results: "results"
+  figures: "results/figures"
