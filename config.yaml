@@ -6,7 +6,7 @@ datasets:
   medqa:
     name: "GBaker/MedQA-USMLE-4-options"
     split: "test"
-    sample_size: 500
+    sample_size: 50
   medmcqa:
     name: "medmcqa"
     split: "validation"
